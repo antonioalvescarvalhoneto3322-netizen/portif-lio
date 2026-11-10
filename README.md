@@ -5,7 +5,7 @@ Site pessoal para compartilhar meus projetos e contatos.
 ## Projetos em destaque
 
 - **Agenda de Estudos** — https://agenda-estudos-8id2.onrender.com/
-- **Rumo ao Estrelato** (jogo de futebol) — https://antonioalvescarvalho3322-max.github.io/Rumo-ao-estrelato/
+- **Rumo ao Estrelato** (jogo de futebol) — https://rumo-ao-estrelato.antonioalvescarvalho3322.workers.dev/
 
 ## Contato
 
@@ -27,9 +27,13 @@ js/main.js      # Menu mobile, tema e animações
 Copie um bloco `<article class="project-card">` em `index.html`, troque o título,
 a descrição, as tags e o link.
 
-## Como publicar no GitHub Pages
+## Como publicar no Cloudflare
 
-1. No repositório, vá em **Settings → Pages**.
-2. Em **Source**, escolha a branch (ex.: `main`) e a pasta `/ (root)`.
-3. Salve. O site ficará disponível em
-   `https://antonioalvescarvalho3322-max.github.io/projetos-/`.
+1. No painel do Cloudflare, vá em **Workers & Pages → Create** e escolha a opção de
+   conectar um repositório do Git (Pages → **Connect to Git**).
+2. Selecione o repositório `projetos-` e a branch `claude/happy-darwin-3uxnrh`.
+3. Em **Framework preset** escolha **None**, deixe o **Build command** vazio e o
+   **Build output directory** como `/`.
+4. Clique em **Save and Deploy**. O Cloudflare mostra o link do site ao final.
+
+Toda alteração enviada para essa branch atualiza o site automaticamente.
