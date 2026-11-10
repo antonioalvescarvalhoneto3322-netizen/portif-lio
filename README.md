@@ -1,6 +1,6 @@
 # Portfólio — Antônio Alves
 
-Site pessoal para compartilhar meus projetos, meu GitHub e redes sociais.
+Site pessoal para compartilhar meus projetos e contatos.
 
 ## Projetos em destaque
 
@@ -9,7 +9,7 @@ Site pessoal para compartilhar meus projetos, meu GitHub e redes sociais.
 
 ## Contato
 
-- GitHub: https://github.com/antonioalvescarvalho3322-max
+- WhatsApp: (62) 98317-7566 — https://wa.me/5562983177566
 - LinkedIn: https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/
 - Instagram: https://www.instagram.com/antonioalvescarv/
 - E-mail: antonioalvescarvalho3322@gmail.com
