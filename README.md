@@ -70,7 +70,9 @@ Copie um bloco `<article class="project-card">` em `#outros-projetos`.
 
 1. No painel do Cloudflare, vá em **Workers & Pages → Create** e escolha a opção de
    conectar um repositório do Git (Pages → **Connect to Git**).
-2. Selecione o repositório `projetos-` e a branch `claude/happy-darwin-3uxnrh`.
+2. Selecione o repositório `portif-lio`
+   (https://github.com/antonioalvescarvalhoneto3322-netizen/portif-lio) e a branch
+   `claude/happy-darwin-3uxnrh`.
 3. Em **Framework preset** escolha **None**, deixe o **Build command** vazio e o
    **Build output directory** como `/`.
 4. Clique em **Save and Deploy**. O Cloudflare mostra o link do site ao final.
