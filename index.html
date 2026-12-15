@@ -1,146 +1,589 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Antônio Alves | Portfólio</title>
-  <meta name="description" content="Portfólio de Antônio Alves — projetos e contatos." />
+  <meta name="description" content="Portfólio de Antônio Alves, estudante de Ciência da Computação e desenvolvedor. Projetos em produção para Android, Windows, navegador e Google Chrome." />
+  <meta name="theme-color" content="#0b1020" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Antônio Alves | Portfólio" />
+  <meta property="og:description" content="Estudante de Ciência da Computação e desenvolvedor. Conheça meus projetos em produção: Daily Maromba, Ninho, Extensão Suporte Genesys e Rumo ao Estrelato." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Aplica o tema salvo antes de desenhar a página (evita o "piscar" de tema) -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Fonte do Ninho, só com os caracteres do cronômetro -->
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&text=0123456789%3A&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Ícones reutilizáveis (use com <svg><use href="#i-nome"/></svg>) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></g></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></g></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></g></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></g></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.7 1.09.7 1.7s-.23 1.24-.7 1.71l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.21c.45.17.86.5.93.97a.98.98 0 0 1-.28.84l-1.61 1.61a2.4 2.4 0 0 1-1.7.7 2.4 2.4 0 0 1-1.71-.7l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.47-.18.9-.53.97-1.02a1.03 1.03 0 0 0-.29-.88L2.7 13.7A2.4 2.4 0 0 1 2 12c0-.62.24-1.23.7-1.7L4.23 8.77c.24-.24.58-.35.92-.3.51.07.88.52 1.07 1a2.5 2.5 0 1 0 3.26-3.25c-.48-.2-.93-.56-1-1.07-.05-.34.06-.68.3-.92L10.3 2.7A2.4 2.4 0 0 1 12 2c.62 0 1.23.24 1.7.7l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.47.18-.9.53-.97 1.02Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></g></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55A1 1 0 0 0 5.6 22h12.8a1 1 0 0 0 .88-1.45l-5.07-10.12a2 2 0 0 1-.21-.9V2M8.5 2h7M7 16h10"/></g></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></g></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <!-- Cabeçalho -->
   <header class="header">
-    <nav class="nav container">
-      <a href="#inicio" class="logo">&lt;Antônio /&gt;</a>
-      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a href="#inicio" class="logo" aria-label="Antônio Alves, voltar ao início">&lt;Antônio /&gt;</a>
+
+      <ul class="nav-links" id="menu">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
-        <li>
-          <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">
-            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
+        <li class="nav-cta-item">
+          <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/antonioalvescarvalhoneto3322-netizen" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
+          </a>
         </li>
       </ul>
+
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section id="inicio" class="hero container">
-      <div class="hero-content">
-        <span class="hero-tag">👋 Olá, eu sou</span>
-        <h1>Antônio Alves</h1>
-        <p class="hero-subtitle">Desenvolvedor em formação, apaixonado por criar projetos web e aprender coisas novas todos os dias.</p>
-        <div class="hero-actions">
-          <a href="#projetos" class="btn btn-primary">Ver projetos</a>
-          <a href="https://wa.me/5562983177566" target="_blank" rel="noopener" class="btn btn-outline">Fale comigo no WhatsApp</a>
+  <main id="conteudo">
+    <!-- ===================== Hero ===================== -->
+    <section id="inicio" class="hero-section">
+      <div class="hero container">
+        <div class="hero-content">
+          <span class="hero-tag">👋 Olá, eu sou</span>
+          <h1>Antônio Alves</h1>
+          <p class="hero-role">Estudante de Ciência da Computação <span class="gradient-text">&amp; desenvolvedor</span></p>
+          <p class="hero-subtitle">Apaixonado por criar projetos e aprender coisas novas todos os dias. Desenvolvo aplicativos para celular, computador e navegador e levo cada um até o fim: publicado e funcionando.</p>
+
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary">
+              Ver projetos em produção
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+            </a>
+            <a href="https://github.com/antonioalvescarvalhoneto3322-netizen" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              Meu GitHub
+            </a>
+          </div>
+
+          <ul class="social-row" aria-label="Redes sociais">
+            <li><a href="https://github.com/antonioalvescarvalhoneto3322-netizen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg></a></li>
+            <li><a href="https://www.instagram.com/antonioalvescarv/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></a></li>
+            <li><a href="https://wa.me/5562983177566" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+          </ul>
         </div>
-        <div class="hero-social">
-          <a href="https://wa.me/5562983177566" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/antonioalvescarv/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="code-card">
-          <div class="code-dots"><span></span><span></span><span></span></div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-top">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-file">antonio.js</span>
+            </div>
 <pre><code><span class="k">const</span> antonio = {
-  <span class="p">foco</span>: <span class="s">"Desenvolvimento Web"</span>,
-  <span class="p">projetos</span>: [
-    <span class="s">"Agenda de Estudos"</span>,
-    <span class="s">"Rumo ao Estrelato"</span>
+  <span class="p">curso</span>: <span class="s">"Ciência da Computação"</span>,
+  <span class="p">emProducao</span>: [
+    <span class="s">"Daily Maromba"</span>,      <span class="c">// Android</span>
+    <span class="s">"Ninho"</span>,              <span class="c">// Windows</span>
+    <span class="s">"Extensão Genesys"</span>,   <span class="c">// Chrome</span>
+    <span class="s">"Rumo ao Estrelato"</span>   <span class="c">// Web</span>
   ],
+  <span class="p">stack</span>: [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>],
   <span class="p">aprendendo</span>: <span class="k">true</span>
-};</code></pre>
+};<span class="cursor"></span></code></pre>
+          </div>
+          <span class="float-badge float-badge--top"><span class="live-dot"></span> 4 projetos em produção</span>
+          <span class="float-badge float-badge--bottom">Android · Windows · Web · Chrome</span>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>4</dt><dd>projetos em funcionamento</dd></div>
+          <div><dt>4</dt><dd>plataformas: Android, Windows, Web e Chrome</dd></div>
+          <div><dt>2</dt><dd>instaladores publicados no GitHub</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== Projetos em Produção ===================== -->
+    <section id="projetos" class="section featured" aria-labelledby="titulo-producao">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow eyebrow--live"><span class="live-dot"></span> Em funcionamento</span>
+          <h2 id="titulo-producao">Projetos em Produção</h2>
+          <p>Sistemas que já saíram do papel: estão publicados, podem ser usados hoje e têm o código aberto no GitHub.</p>
+        </header>
+
+        <div class="featured-grid">
+          <!-- Daily Maromba -->
+          <article class="feature-card fc-maromba" id="daily-maromba">
+            <div class="fc-preview">
+              <div class="fc-badges">
+                <span class="badge-live"><span class="live-dot"></span> Em produção</span>
+                <span class="badge-platform"><svg class="icon" aria-hidden="true"><use href="#i-smartphone" /></svg> Android</span>
+              </div>
+              <div class="mock-phones">
+                <img class="phone phone--back" src="assets/img/projetos/daily-maromba-relatorios.webp" alt="Tela de relatórios do Daily Maromba com a carga levantada por semana" width="360" height="640" loading="lazy" decoding="async" />
+                <img class="phone phone--front" src="assets/img/projetos/daily-maromba-inicio.webp" alt="Tela inicial do Daily Maromba com o resumo da semana de treinos" width="360" height="640" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-head">
+                <img class="fc-icon" src="assets/img/projetos/daily-maromba-icone.webp" alt="" width="52" height="52" loading="lazy" />
+                <div>
+                  <h3>Daily Maromba</h3>
+                  <p class="fc-tagline">App de rotina de treinos</p>
+                </div>
+              </div>
+              <p class="fc-desc">Aplicativo de treinos para Android que funciona sem login e sem internet: todos os dados ficam salvos só no celular da pessoa.</p>
+              <ul class="fc-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Catálogo com 184 exercícios, animações 3D e busca sem acento</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Treino em andamento com cronômetro e descanso automático</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Relatórios de musculação e cardio, com marcas pessoais</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Backup em arquivo e lembretes locais de treino</li>
+              </ul>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Expo</li><li>React Native</li><li>TypeScript</li><li>SQLite</li><li>Jest</li><li>GitHub Actions</li>
+              </ul>
+              <div class="fc-actions">
+                <a class="btn btn-primary btn-sm" href="#dl-daily-maromba">
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Baixar para Android
+                </a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/dayli-maromba" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> Código no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ninho -->
+          <article class="feature-card fc-ninho" id="ninho">
+            <div class="fc-preview">
+              <div class="fc-badges">
+                <span class="badge-live"><span class="live-dot"></span> Em produção</span>
+                <span class="badge-platform"><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg> Windows</span>
+              </div>
+              <div class="ninho-scene">
+                <img class="ninho-bird" src="assets/img/projetos/ninho-icone.png" alt="Ícone do Ninho: um passarinho em pixel art" width="256" height="256" loading="lazy" />
+                <span class="scene-chip scene-chip--timer" aria-hidden="true"><span class="pixel-time">01:24:36</span></span>
+                <span class="scene-chip scene-chip--a" aria-hidden="true">📅 Agenda</span>
+                <span class="scene-chip scene-chip--b" aria-hidden="true">📊 Relatórios</span>
+                <span class="scene-chip scene-chip--c" aria-hidden="true">💬 Pio, agente de IA</span>
+              </div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-head">
+                <img class="fc-icon fc-icon--pixel" src="assets/img/projetos/ninho-icone.png" alt="" width="52" height="52" loading="lazy" />
+                <div>
+                  <h3>Ninho</h3>
+                  <p class="fc-tagline">Rotina e controle de tempo com IA</p>
+                </div>
+              </div>
+              <p class="fc-desc">Aplicativo desktop de organização de rotina e controle de tempo, com o Pio, um agente de IA que opera o app por comandos em linguagem natural.</p>
+              <ul class="fc-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Atividades personalizadas com cronômetro e rotina do dia</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Relatórios por dia, semana e mês, com histórico completo</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Agenda com lembretes, alarmes e sincronização com o Google Agenda</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Dados em banco SQLite local, no próprio computador</li>
+              </ul>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Electron</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>MCP</li><li>Google Calendar API</li>
+              </ul>
+              <div class="fc-actions">
+                <a class="btn btn-primary btn-sm" href="#dl-ninho">
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Baixar para Windows
+                </a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/Ninho" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> Código no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extensão Suporte Genesys -->
+          <article class="feature-card fc-genesys" id="extensao-genesys">
+            <div class="fc-preview">
+              <div class="fc-badges">
+                <span class="badge-live"><span class="live-dot"></span> Em produção</span>
+                <span class="badge-platform"><svg class="icon" aria-hidden="true"><use href="#i-puzzle" /></svg> Google Chrome</span>
+              </div>
+              <div class="genesys-scene">
+                <div class="genesys-side" aria-hidden="true">
+                  <img class="genesys-logo" src="assets/img/projetos/genesys-icone.png" alt="" width="128" height="128" loading="lazy" />
+                  <span class="chat-bubble">Bom dia, Maria! 👋</span>
+                </div>
+                <img class="mock-popup" src="assets/img/projetos/genesys-popup.webp" alt="Popup da extensão com os três modos de envio da saudação" width="520" height="514" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-head">
+                <img class="fc-icon" src="assets/img/projetos/genesys-icone.png" alt="" width="52" height="52" loading="lazy" />
+                <div>
+                  <h3>Extensão Suporte Genesys</h3>
+                  <p class="fc-tagline">Saudação automática para o Genesys Cloud</p>
+                </div>
+              </div>
+              <p class="fc-desc">Extensão para o Google Chrome que envia a mensagem de saudação assim que um cliente (WhatsApp, mensagens ou chat) é conectado ao atendente no Genesys Cloud.</p>
+              <ul class="fc-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Três modos: escrever para você enviar, enviar sozinho ou pela API</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Mensagem com variáveis {saudacao}, {cliente} e {agente}</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Nunca cumprimenta a mesma conversa duas vezes</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Histórico das saudações e diagnóstico da tela sem dados pessoais</li>
+              </ul>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>JavaScript</li><li>Manifest V3</li><li>Service Worker</li><li>OAuth 2.0</li><li>API Genesys Cloud</li>
+              </ul>
+              <div class="fc-actions">
+                <a class="btn btn-primary btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/extens-o-suporte-Genezys" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> Código no GitHub
+                </a>
+                <a class="btn btn-ghost btn-sm" href="#dl-extensao-genesys">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg> Como instalar
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rumo ao Estrelato -->
+          <article class="feature-card fc-rumo" id="rumo-ao-estrelato">
+            <div class="fc-preview">
+              <div class="fc-badges">
+                <span class="badge-live"><span class="live-dot"></span> Online</span>
+                <span class="badge-platform"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg> Navegador</span>
+              </div>
+              <div class="mock-browser">
+                <div class="mb-bar" aria-hidden="true">
+                  <span class="mb-dots"><i></i><i></i><i></i></span>
+                  <span class="mb-url">rumo-ao-estrelato.antonioalvescarvalho3322.workers.dev</span>
+                </div>
+                <img src="assets/img/projetos/rumo-ao-estrelato-inicio.webp" alt="Tela inicial do jogo Rumo ao Estrelato" width="960" height="600" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-head">
+                <span class="fc-icon fc-icon--emoji" aria-hidden="true">⚽</span>
+                <div>
+                  <h3>Rumo ao Estrelato</h3>
+                  <p class="fc-tagline">Jogo de carreira no futebol</p>
+                </div>
+              </div>
+              <p class="fc-desc">Jogo de navegador que simula a carreira de um jogador de futebol, da base até a aposentadoria. Cada escolha muda a relação com o técnico, o elenco e a torcida.</p>
+              <ul class="fc-features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> 18 países com liga profissional e clubes por estado no Brasil</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Mata-matas e clássicos lance a lance, com pênaltis interativos</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Entrevistas, seleção, prêmios, recordes e legado</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Cartinha de fim de carreira e progresso salvo no navegador</li>
+              </ul>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>JavaScript</li><li>HTML</li><li>CSS</li><li>localStorage</li><li>Cloudflare</li>
+              </ul>
+              <div class="fc-actions">
+                <a class="btn btn-primary btn-sm" href="https://rumo-ao-estrelato.antonioalvescarvalho3322.workers.dev/" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg> Jogar agora
+                </a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/rumo-ao-estrelato-jogo" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> Código no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Projetos em destaque -->
-    <section id="projetos" class="section container">
-      <div class="section-header">
-        <h2>Projetos em destaque</h2>
-        <p>Alguns dos projetos que desenvolvi e que estão online para você testar.</p>
+    <!-- ===================== Downloads ===================== -->
+    <section id="downloads" class="section downloads" aria-labelledby="titulo-downloads">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Arquivos oficiais</span>
+          <h2 id="titulo-downloads">Downloads</h2>
+          <p>Instaladores publicados na área de <strong>Releases</strong> do GitHub. Os botões sempre baixam a versão mais recente.</p>
+        </header>
+
+        <div class="dl-grid">
+          <!-- Daily Maromba: APK -->
+          <article class="dl-card" id="dl-daily-maromba" data-repo="antonioalvescarvalhoneto3322-netizen/dayli-maromba" data-asset="daily-maromba.apk">
+            <div class="dl-head">
+              <img class="dl-icon" src="assets/img/projetos/daily-maromba-icone.webp" alt="" width="44" height="44" loading="lazy" />
+              <div class="dl-title">
+                <h3>Daily Maromba</h3>
+                <p><svg class="icon" aria-hidden="true"><use href="#i-smartphone" /></svg> Android</p>
+              </div>
+              <span class="dl-status dl-status--ok">Disponível</span>
+            </div>
+            <dl class="dl-meta">
+              <div><dt>Arquivo</dt><dd>daily-maromba.apk</dd></div>
+              <div><dt>Versão</dt><dd data-release="version">v1.2.0-build.9</dd></div>
+              <div><dt>Tamanho</dt><dd data-release="size">68,3 MB</dd></div>
+              <div><dt>Publicado em</dt><dd data-release="date">15/12/2026</dd></div>
+            </dl>
+            <p class="dl-note"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg> <span>Abra o arquivo no celular e permita “instalar apps desta fonte”. Para atualizar, instale por cima: os treinos são mantidos. É um APK de teste, distribuído fora da Play Store.</span></p>
+            <div class="dl-actions">
+              <a class="btn btn-download" href="https://github.com/antonioalvescarvalhoneto3322-netizen/dayli-maromba/releases/latest/download/daily-maromba.apk">
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Baixar APK
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/dayli-maromba/releases" target="_blank" rel="noopener">
+                Todas as versões <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Ninho: instalador do Windows -->
+          <article class="dl-card" id="dl-ninho" data-repo="antonioalvescarvalhoneto3322-netizen/Ninho" data-asset="Ninho-Setup.exe">
+            <div class="dl-head">
+              <img class="dl-icon dl-icon--pixel" src="assets/img/projetos/ninho-icone.png" alt="" width="44" height="44" loading="lazy" />
+              <div class="dl-title">
+                <h3>Ninho</h3>
+                <p><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg> Windows 10 e 11 (64 bits)</p>
+              </div>
+              <span class="dl-status dl-status--ok">Disponível</span>
+            </div>
+            <dl class="dl-meta">
+              <div><dt>Arquivo</dt><dd>Ninho-Setup.exe</dd></div>
+              <div><dt>Versão</dt><dd data-release="version">v0.1.0</dd></div>
+              <div><dt>Tamanho</dt><dd data-release="size">119,2 MB</dd></div>
+              <div><dt>Publicado em</dt><dd data-release="date">25/11/2026</dd></div>
+            </dl>
+            <p class="dl-note"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg> <span>Se o Windows mostrar “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong> (o app não tem assinatura digital paga). O assistente Pio exige configuração própria; o resto do app funciona sem ele.</span></p>
+            <div class="dl-actions">
+              <a class="btn btn-download" href="https://github.com/antonioalvescarvalhoneto3322-netizen/Ninho/releases/latest/download/Ninho-Setup.exe">
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Baixar instalador
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/Ninho/releases" target="_blank" rel="noopener">
+                Todas as versões <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Extensão: ainda sem pacote publicado -->
+          <article class="dl-card dl-card--pending" id="dl-extensao-genesys">
+            <div class="dl-head">
+              <img class="dl-icon" src="assets/img/projetos/genesys-icone.png" alt="" width="44" height="44" loading="lazy" />
+              <div class="dl-title">
+                <h3>Extensão Suporte Genesys</h3>
+                <p><svg class="icon" aria-hidden="true"><use href="#i-puzzle" /></svg> Google Chrome 116+</p>
+              </div>
+              <span class="dl-status dl-status--pending">Sem instalador</span>
+            </div>
+            <p class="dl-empty">Ainda não há pacote publicado em Releases nem na Chrome Web Store.</p>
+            <p class="dl-note"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg> <span>Para testar, baixe o código-fonte, extraia a pasta e, em <code>chrome://extensions</code>, ative o <strong>Modo do desenvolvedor</strong> e clique em <strong>Carregar sem compactação</strong>.</span></p>
+            <div class="dl-actions">
+              <a class="btn btn-outline btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/extens-o-suporte-Genezys/archive/refs/heads/main.zip">
+                <svg class="icon" aria-hidden="true"><use href="#i-package" /></svg> Código-fonte (.zip)
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/antonioalvescarvalhoneto3322-netizen/extens-o-suporte-Genezys" target="_blank" rel="noopener">
+                Repositório <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Rumo ao Estrelato: roda no navegador -->
+          <article class="dl-card dl-card--web" id="dl-rumo-ao-estrelato">
+            <div class="dl-head">
+              <span class="dl-icon dl-icon--emoji" aria-hidden="true">⚽</span>
+              <div class="dl-title">
+                <h3>Rumo ao Estrelato</h3>
+                <p><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg> Navegador (computador e celular)</p>
+              </div>
+              <span class="dl-status dl-status--web">Online</span>
+            </div>
+            <p class="dl-empty">Não precisa baixar nada: o jogo roda direto no navegador.</p>
+            <p class="dl-note"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg> <span>Sem login e sem instalação. O progresso fica salvo no próprio navegador, com a opção “Continuar carreira”.</span></p>
+            <div class="dl-actions">
+              <a class="btn btn-outline btn-sm" href="https://rumo-ao-estrelato.antonioalvescarvalho3322.workers.dev/" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg> Jogar no navegador
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://antonioalvescarvalhoneto3322-netizen.github.io/rumo-ao-estrelato-jogo/" target="_blank" rel="noopener">
+                Cópia no GitHub Pages <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="dl-footnote"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg> Os instaladores são gerados automaticamente pelo GitHub Actions a partir do código publicado nos repositórios.</p>
       </div>
+    </section>
+
+    <!-- ===================== Outros projetos ===================== -->
+    <section id="outros-projetos" class="section container" data-nav="projetos" aria-labelledby="titulo-outros">
+      <header class="section-header">
+        <span class="eyebrow">Mais trabalhos</span>
+        <h2 id="titulo-outros">Outros projetos</h2>
+        <p>Outros projetos que desenvolvi, e o caminho para todos os meus repositórios.</p>
+      </header>
 
       <div class="projects-grid">
         <article class="project-card">
           <div class="project-thumb thumb-agenda">
-            <span>📚</span>
+            <span aria-hidden="true">📚</span>
           </div>
           <div class="project-body">
             <h3>Agenda de Estudos</h3>
             <p>Aplicação para organizar a rotina de estudos, com planejamento de tarefas e acompanhamento do que precisa ser estudado.</p>
-            <ul class="tags">
+            <ul class="tags" aria-label="Categorias">
               <li>Web App</li>
               <li>Organização</li>
               <li>Produtividade</li>
             </ul>
             <div class="project-actions">
-              <a href="https://agenda-estudos-8id2.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Acessar projeto ↗</a>
+              <a href="https://agenda-estudos-8id2.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                Acessar projeto <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
             </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-thumb thumb-futebol">
-            <span>⚽</span>
-          </div>
-          <div class="project-body">
-            <h3>Rumo ao Estrelato</h3>
-            <p>Joguinho de futebol onde você conduz a carreira de um jogador em busca do estrelato. Divertido e jogável direto no navegador.</p>
-            <ul class="tags">
-              <li>Jogo</li>
-              <li>JavaScript</li>
-              <li>Cloudflare</li>
-            </ul>
-            <div class="project-actions">
-              <a href="https://rumo-ao-estrelato.antonioalvescarvalho3322.workers.dev/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Jogar agora ↗</a>
-            </div>
-          </div>
-        </article>
+        <a class="project-card project-card--cta" href="https://github.com/antonioalvescarvalhoneto3322-netizen?tab=repositories" target="_blank" rel="noopener">
+          <svg class="cta-icon" aria-hidden="true"><use href="#i-github" /></svg>
+          <h3>Todos os repositórios</h3>
+          <p>Veja o código de todos os meus projetos públicos no GitHub.</p>
+          <span class="cta-link">Abrir no GitHub <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></span>
+        </a>
       </div>
     </section>
 
-    <!-- Contato -->
-    <section id="contato" class="section container">
-      <div class="section-header">
-        <h2>Vamos conversar?</h2>
-        <p>Me encontre nas redes abaixo.</p>
+    <!-- ===================== Sobre ===================== -->
+    <section id="sobre" class="section about" aria-labelledby="titulo-sobre">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="eyebrow">Sobre mim</span>
+          <h2 id="titulo-sobre">Do código ao produto publicado</h2>
+          <p>Sou estudante de Ciência da Computação e desenvolvedor em formação. Gosto de criar projetos que resolvem problemas do dia a dia, de treinos e organização da rotina até o atendimento ao cliente, e de levar cada um até o fim: publicado, testado e pronto para usar.</p>
+          <p>Hoje tenho projetos rodando em quatro plataformas diferentes, todos com o código aberto no GitHub.</p>
+
+          <div class="stack">
+            <h3 class="stack-title">Tecnologias que uso nos projetos</h3>
+            <div class="stack-group">
+              <span class="stack-label">Linguagens</span>
+              <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Python</li></ul>
+            </div>
+            <div class="stack-group">
+              <span class="stack-label">Apps e interfaces</span>
+              <ul class="chips"><li>React</li><li>React Native</li><li>Expo</li><li>Electron</li><li>Extensões Chrome</li></ul>
+            </div>
+            <div class="stack-group">
+              <span class="stack-label">Dados e integrações</span>
+              <ul class="chips"><li>SQLite</li><li>localStorage</li><li>OAuth 2.0</li><li>Google Calendar API</li><li>IMAP</li><li>MCP</li></ul>
+            </div>
+            <div class="stack-group">
+              <span class="stack-label">Ferramentas</span>
+              <ul class="chips"><li>Git</li><li>GitHub Actions</li><li>Jest</li><li>Vite</li><li>Cloudflare</li><li>GitHub Pages</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <ul class="highlights" aria-label="O que meus projetos mostram">
+          <li class="highlight">
+            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg></span>
+            <h3>Multiplataforma</h3>
+            <p>Android com Expo e React Native, Windows com Electron, jogo para navegador e extensão para o Chrome.</p>
+          </li>
+          <li class="highlight">
+            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket" /></svg></span>
+            <h3>Entrega automatizada</h3>
+            <p>O GitHub Actions gera o APK e o instalador do Windows a cada atualização do código.</p>
+          </li>
+          <li class="highlight">
+            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask" /></svg></span>
+            <h3>Código testado</h3>
+            <p>Regras dos apps cobertas por testes automatizados e checagem de tipos com TypeScript.</p>
+          </li>
+          <li class="highlight">
+            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+            <h3>Privacidade</h3>
+            <p>Apps sem login, com os dados salvos no próprio celular ou computador.</p>
+          </li>
+          <li class="highlight">
+            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg></span>
+            <h3>IA aplicada</h3>
+            <p>O Pio, agente do Ninho, usa ferramentas próprias por um servidor MCP local.</p>
+          </li>
+          <li class="highlight">
+            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-plug" /></svg></span>
+            <h3>Integrações</h3>
+            <p>Google Agenda, e-mail por IMAP e API do Genesys Cloud com login OAuth.</p>
+          </li>
+        </ul>
       </div>
+    </section>
+
+    <!-- ===================== Contato ===================== -->
+    <section id="contato" class="section container" aria-labelledby="titulo-contato">
+      <header class="section-header">
+        <span class="eyebrow">Contato</span>
+        <h2 id="titulo-contato">Vamos conversar?</h2>
+        <p>Me encontre nas redes abaixo ou mande uma mensagem.</p>
+      </header>
 
       <div class="contact-grid">
-        <a class="contact-card" href="https://wa.me/5562983177566" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-          <h3>WhatsApp</h3>
-          <span>(62) 98317-7566</span>
+        <a class="contact-card cc-github" href="https://github.com/antonioalvescarvalhoneto3322-netizen" target="_blank" rel="noopener">
+          <svg class="contact-icon" aria-hidden="true"><use href="#i-github" /></svg>
+          <h3>GitHub</h3>
+          <span>antonioalvescarvalhoneto3322-<wbr>netizen</span>
         </a>
-        <a class="contact-card" href="https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <a class="contact-card cc-linkedin" href="https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/" target="_blank" rel="noopener">
+          <svg class="contact-icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
           <h3>LinkedIn</h3>
           <span>Antônio Alves</span>
         </a>
-        <a class="contact-card" href="https://www.instagram.com/antonioalvescarv/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <a class="contact-card cc-instagram" href="https://www.instagram.com/antonioalvescarv/" target="_blank" rel="noopener">
+          <svg class="contact-icon" aria-hidden="true"><use href="#i-instagram" /></svg>
           <h3>Instagram</h3>
           <span>@antonioalvescarv</span>
         </a>
-        <a class="contact-card" href="mailto:antonioalvescarvalho3322@gmail.com">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        <a class="contact-card cc-whatsapp" href="https://wa.me/5562983177566" target="_blank" rel="noopener">
+          <svg class="contact-icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+          <h3>WhatsApp</h3>
+          <span>(62) 98317-7566</span>
+        </a>
+        <a class="contact-card cc-mail" href="mailto:antonioalvescarvalho3322@gmail.com">
+          <svg class="contact-icon" aria-hidden="true"><use href="#i-mail" /></svg>
           <h3>E-mail</h3>
           <span>antonioalvescarvalho3322@<wbr>gmail.com</span>
         </a>
@@ -149,10 +592,21 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© <span id="year"></span> Antônio Alves. Feito com 💙 e muito código.</p>
+    <div class="container footer-inner">
+      <a href="#inicio" class="logo">&lt;Antônio /&gt;</a>
+      <p>© <span id="year">2026</span> Antônio Alves. Feito com 💙 e muito código.</p>
+      <ul class="social-row social-row--sm" aria-label="Redes sociais">
+        <li><a href="https://github.com/antonioalvescarvalhoneto3322-netizen" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg></a></li>
+        <li><a href="https://www.instagram.com/antonioalvescarv/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></a></li>
+        <li><a href="https://wa.me/5562983177566" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+      </ul>
     </div>
   </footer>
+
+  <a href="#inicio" class="back-to-top" aria-label="Voltar ao topo">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+  </a>
 
   <script src="js/main.js"></script>
 </body>
