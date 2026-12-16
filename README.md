@@ -21,7 +21,7 @@ Outros projetos:
 - GitHub: https://github.com/antonioalvescarvalhoneto3322-netizen
 - LinkedIn: https://www.linkedin.com/in/ant%C3%B4nio-alves-17a51b261/
 - Instagram: https://www.instagram.com/antonioalvescarv/
-- WhatsApp: (62) 98317-7566 — https://wa.me/5562983177566
+- WhatsApp: (62) 98422-8639 — https://wa.me/5562984228639
 - E-mail: antonioalvescarvalho3322@gmail.com
 
 ## Estrutura
